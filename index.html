@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대기업·중견기업 국비 개발자 교육 모음</title>
+<style>
+  * { box-sizing: border-box; border-radius: 0 !important; }
+  :root {
+    --bg: #f6f6f4; --card: #ffffff; --line: #d9d9d4; --text: #1c1c1a; --sub: #66665f;
+    --accent: #1f4fd6; --open: #0a7a3d; --soon: #b26a00; --closed: #8a8a84; --unk: #6b4fa0;
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+    font-size: 15px; line-height: 1.6; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
+  header h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  header p { margin: 0; color: var(--sub); font-size: 14px; }
+  a { color: var(--accent); }
+
+  details.sec { background: var(--card); border: 1px solid var(--line); margin-top: 20px; }
+  details.sec > summary { cursor: pointer; padding: 16px 20px; font-size: 18px; font-weight: 700;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details.sec > summary::-webkit-details-marker { display: none; }
+  details.sec > summary::after { content: "+"; font-weight: 400; font-size: 22px; color: var(--sub); }
+  details.sec[open] > summary::after { content: "-"; }
+  details.sec > summary .cnt { font-size: 13px; color: var(--sub); font-weight: 400; margin-left: 8px; }
+  .sec-body { padding: 0 20px 20px; border-top: 1px solid var(--line); }
+
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--line); margin-top: 16px; }
+  .kpi { padding: 14px 16px; border-right: 1px solid var(--line); }
+  .kpi:last-child { border-right: 0; }
+  .kpi b { display: block; font-size: 24px; }
+  .kpi span { color: var(--sub); font-size: 13px; }
+
+  h3 { font-size: 15px; margin: 22px 0 8px; }
+  ul.tight { margin: 0; padding-left: 18px; }
+  ul.tight li { margin: 3px 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
+  th { background: #efefeb; font-weight: 600; }
+  .cal td.m { width: 64px; font-weight: 700; white-space: nowrap; }
+  .cal .chip { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 7px; border: 1px solid var(--line);
+    background: #fafaf8; font-size: 13px; cursor: pointer; }
+  .cal .chip:hover { border-color: var(--accent); }
+  .cal tr.now td { background: #eef3ff; }
+
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0; }
+  .frow label.t { font-size: 13px; color: var(--sub); width: 56px; }
+  .fbtn { border: 1px solid var(--line); background: var(--card); padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .fbtn.on { background: var(--text); color: #fff; border-color: var(--text); }
+  input.q, select.s { border: 1px solid var(--line); padding: 6px 10px; font-size: 14px; font-family: inherit; background: var(--card); }
+  input.q { flex: 1; min-width: 200px; }
+  .result-cnt { font-size: 13px; color: var(--sub); margin-left: auto; }
+
+  details.course { background: var(--card); border: 1px solid var(--line); border-top: 0; }
+  details.course:first-of-type { border-top: 1px solid var(--line); }
+  details.course > summary { cursor: pointer; padding: 12px 16px; list-style: none; display: grid;
+    grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; }
+  details.course > summary::-webkit-details-marker { display: none; }
+  details.course[open] > summary { background: #fafaf8; border-bottom: 1px solid var(--line); }
+  .cname { font-weight: 700; font-size: 15px; }
+  .corg { color: var(--sub); font-size: 13px; }
+  .meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
+  .tag { border: 1px solid var(--line); padding: 0 6px; color: var(--sub); }
+  .st { padding: 2px 8px; font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+  .st.open { background: var(--open); } .st.soon { background: var(--soon); }
+  .st.closed { background: var(--closed); } .st.unk { background: var(--unk); }
+  .ai { border-color: var(--accent); color: var(--accent); }
+  .cbody { padding: 12px 16px 16px; }
+  .cbody dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
+  .cbody dt { color: var(--sub); }
+  .cbody dd { margin: 0; }
+  .est { color: var(--soon); font-size: 12px; margin-left: 4px; }
+  .empty { padding: 30px; text-align: center; color: var(--sub); border: 1px solid var(--line); background: var(--card); }
+  footer { margin-top: 32px; font-size: 12px; color: var(--sub); }
+
+  @media (max-width: 720px) {
+    .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpi:nth-child(2) { border-right: 0; }
+    .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .cbody dl { grid-template-columns: 1fr; }
+    .cbody dt { margin-top: 6px; }
+    .frow label.t { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>대기업·중견기업 국비 개발자 교육 모음</h1>
+    <p id="asof"></p>
+  </header>
+
+  <details class="sec" open>
+    <summary>요약</summary>
+    <div class="sec-body">
+      <div class="kpis" id="kpis"></div>
+      <h3>지금 모집 중</h3>
+      <div id="openNow"></div>
+      <h3>월별 모집 달력 <span class="corg">(지난 기수 패턴 기준, 이름을 누르면 상세로 이동)</span></h3>
+      <table class="cal" id="cal"></table>
+      <h3>핵심 정리</h3>
+      <ul class="tight" id="highlights"></ul>
+    </div>
+  </details>
+
+  <details class="sec" open>
+    <summary>전체 과정 <span class="cnt" id="totalCnt"></span></summary>
+    <div class="sec-body">
+      <div class="filters">
+        <div class="frow"><label class="t">검색</label>
+          <input class="q" id="q" placeholder="과정명, 회사, 분야로 검색">
+          <select class="s" id="sort">
+            <option value="status">정렬: 모집 상태순</option>
+            <option value="name">정렬: 이름순</option>
+            <option value="month">정렬: 다음 모집 빠른순</option>
+          </select>
+        </div>
+        <div class="frow"><label class="t">분류</label><span id="fGroup"></span></div>
+        <div class="frow"><label class="t">사업</label><span id="fProg"></span></div>
+        <div class="frow"><label class="t">상태</label><span id="fStatus"></span></div>
+        <div class="frow"><label class="t">분야</label><span id="fField"></span></div>
+        <div class="frow"><label class="t">모집월</label><span id="fMonth"></span></div>
+        <div class="frow"><label class="t">기타</label><span id="fEtc"></span>
+          <button class="fbtn" id="reset">필터 초기화</button>
+          <span class="result-cnt" id="resultCnt"></span>
+        </div>
+      </div>
+      <div id="list" style="margin-top:12px"></div>
+    </div>
+  </details>
+
+  <footer id="foot"></footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+  const D = window.EDU_DATA;
+  const C = D.courses;
+  const STATUS = { open: "모집 중", soon: "곧 모집", closed: "마감(다음 기수 대기)", unk: "운영 미확인" };
+  const STATUS_ORDER = { open: 0, soon: 1, closed: 2, unk: 3 };
+  const NOW_M = D.nowMonth;
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  $("asof").textContent = `기준일 ${D.asOf} · 과정 ${C.length}개 · 모집 시기는 지난 기수 공고를 보고 잡은 패턴이라, 지원 전 공식 사이트에서 다시 확인하세요`;
+  $("totalCnt").textContent = `${C.length}개`;
+
+  // KPI
+  const cnt = (f) => C.filter(f).length;
+  const nextQ = [1, 2, 3].map((k) => ((NOW_M + k - 1) % 12) + 1);
+  $("kpis").innerHTML = [
+    [C.length, "조사한 과정"],
+    [cnt((c) => c.status === "open"), "지금 모집 중"],
+    [cnt((c) => (c.months || []).some((m) => nextQ.includes(m))), `${nextQ[0]}~${nextQ[2]}월 모집 예상`],
+    [cnt((c) => c.ai), "AI 코딩 도구 사용 확인"],
+  ].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+
+  // 지금 모집 중
+  const openList = C.filter((c) => c.status === "open").sort((a, b) => (a.deadline || "9").localeCompare(b.deadline || "9"));
+  $("openNow").innerHTML = openList.length
+    ? `<table><tr><th>과정</th><th>운영</th><th>마감</th><th>분야</th></tr>${openList.map((c) =>
+        `<tr><td><a href="#${c.id}" data-jump="${c.id}">${esc(c.name)}</a></td><td>${esc(c.org)}</td><td>${esc(c.deadline || "미확인")}</td><td>${esc((c.fields || []).join(", "))}</td></tr>`).join("")}</table>`
+    : `<p class="corg">지금 접수 중인 과정은 확인되지 않았어요</p>`;
+
+  // 달력
+  let cal = "";
+  for (let i = 0; i < 12; i++) {
+    const m = ((NOW_M - 1 + i) % 12) + 1;
+    const yr = m >= NOW_M ? D.year : D.year + 1;
+    const items = C.filter((c) => (c.months || []).includes(m));
+    cal += `<tr class="${i === 0 ? "now" : ""}"><td class="m">${yr % 100}년 ${m}월</td><td>${
+      items.length ? items.map((c) => `<span class="chip" data-jump="${c.id}">${esc(c.short || c.name)}</span>`).join("") : '<span class="corg">-</span>'
+    }</td></tr>`;
+  }
+  $("cal").innerHTML = cal;
+  $("highlights").innerHTML = (D.highlights || []).map((h) => `<li>${h}</li>`).join("");
+
+  // 필터
+  const state = { group: new Set(), prog: new Set(), status: new Set(), field: new Set(), month: new Set(), ai: false, card: false, q: "", sort: "status" };
+  const uniq = (arr) => [...new Set(arr)];
+  const groups = uniq(C.map((c) => c.group));
+  const fields = uniq(C.flatMap((c) => c.fields || [])).sort();
+  const mkBtns = (el, vals, key, label = (v) => v) => {
+    $(el).innerHTML = vals.map((v) => `<button class="fbtn" data-k="${key}" data-v="${esc(v)}">${esc(label(v))}</button> `).join("");
+  };
+  mkBtns("fGroup", groups, "group");
+  mkBtns("fProg", uniq(C.map((c) => c.program)), "prog");
+  mkBtns("fStatus", Object.keys(STATUS), "status", (v) => STATUS[v]);
+  mkBtns("fField", fields, "field");
+  mkBtns("fMonth", [1,2,3,4,5,6,7,8,9,10,11,12].map(String), "month", (v) => v + "월");
+  $("fEtc").innerHTML = `<button class="fbtn" data-k="ai">AI 코딩 도구 사용</button> <button class="fbtn" data-k="card">내일배움카드 필요 없음</button> `;
+
+  document.querySelectorAll(".fbtn[data-k]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.k;
+    if (k === "ai" || k === "card") { state[k] = !state[k]; b.classList.toggle("on", state[k]); }
+    else { const s = state[k]; const v = b.dataset.v; s.has(v) ? s.delete(v) : s.add(v); b.classList.toggle("on", s.has(v)); }
+    render();
+  }));
+  $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("reset").addEventListener("click", () => {
+    ["group", "prog", "status", "field", "month"].forEach((k) => state[k].clear());
+    state.ai = state.card = false; state.q = ""; $("q").value = "";
+    document.querySelectorAll(".fbtn.on").forEach((b) => b.classList.remove("on"));
+    render();
+  });
+
+  const monthDist = (c) => {
+    const ms = c.months || [];
+    if (!ms.length) return 99;
+    return Math.min(...ms.map((m) => (m - NOW_M + 12) % 12));
+  };
+
+  const card = (c) => {
+    const rows = [
+      ["운영", c.org + (c.size ? ` (${c.size})` : "")],
+      ["사업", c.program],
+      ["분야", (c.fields || []).join(", ")],
+      ["기간·장소", c.period],
+      ["지원 자격", c.eligibility],
+      ["비용", c.cost],
+      ["지난 모집", c.history],
+      ["모집 예상월", (c.months || []).length ? c.months.map((m) => m + "월").join(", ") : "미확인"],
+      ["다음 모집", c.next ? esc(c.next) + (c.nextEst ? '<span class="est">(추정)</span>' : "") : "미확인"],
+      ["혜택", c.benefits],
+      ["AI 도구", c.aiNote || (c.ai ? "사용" : "확인 안 됨")],
+      ["메모", c.note],
+      ["공식", c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a>` : "미확인"],
+      ["근거", (c.sources || []).map((s, i) => `<a href="${esc(s)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")],
+    ].filter(([, v]) => v);
+    return `<details class="course" id="${c.id}"><summary>
+      <div><span class="cname">${esc(c.name)}</span> <span class="corg">${esc(c.org)}</span></div>
+      <span class="st ${c.status}">${STATUS[c.status]}${c.status === "open" && c.deadline ? " ~" + esc(c.deadline) : ""}</span>
+      <div class="meta"><span class="tag">${esc(c.group)}</span><span class="tag">${esc(c.program)}</span>${(c.fields || []).map((f) => `<span class="tag">${esc(f)}</span>`).join("")}
+        ${(c.months || []).length ? `<span class="tag">${c.months.join("·")}월 모집</span>` : ""}
+        ${c.ai ? '<span class="tag ai">AI 도구</span>' : ""}</div>
+    </summary><div class="cbody"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${k === "공식" || k === "근거" || k === "다음 모집" ? v : esc(v)}</dd>`).join("")}</dl></div></details>`;
+  };
+
+  function render() {
+    let list = C.filter((c) => {
+      if (state.group.size && !state.group.has(c.group)) return false;
+      if (state.prog.size && !state.prog.has(c.program)) return false;
+      if (state.status.size && !state.status.has(c.status)) return false;
+      if (state.field.size && !(c.fields || []).some((f) => state.field.has(f))) return false;
+      if (state.month.size && !(c.months || []).some((m) => state.month.has(String(m)))) return false;
+      if (state.ai && !c.ai) return false;
+      if (state.card && c.cardRequired !== false) return false;
+      if (state.q) {
+        const hay = [c.name, c.short, c.org, c.group, c.program, ...(c.fields || []), c.note, c.benefits].join(" ").toLowerCase();
+        if (!hay.includes(state.q)) return false;
+      }
+      return true;
+    });
+    list.sort((a, b) => state.sort === "name" ? a.name.localeCompare(b.name, "ko")
+      : state.sort === "month" ? monthDist(a) - monthDist(b)
+      : (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) || monthDist(a) - monthDist(b));
+    $("resultCnt").textContent = `${list.length}개 표시`;
+    $("list").innerHTML = list.length ? list.map(card).join("") : '<div class="empty">조건에 맞는 과정이 없어요</div>';
+  }
+  render();
+
+  document.addEventListener("click", (e) => {
+    const id = e.target.dataset && e.target.dataset.jump;
+    if (!id) return;
+    e.preventDefault();
+    let el = document.getElementById(id);
+    if (!el) { $("reset").click(); el = document.getElementById(id); }
+    el.closest("details.sec").open = true;
+    el.open = true;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("foot").innerHTML = D.footer || "";
+})();
+</script>
+</body>
+</html>
