@@ -8,15 +8,22 @@
   * { box-sizing: border-box; border-radius: 0 !important; }
   :root {
     --bg: #f6f6f4; --card: #ffffff; --line: #d9d9d4; --text: #1c1c1a; --sub: #66665f;
-    --accent: #1f4fd6; --open: #0a7a3d; --soon: #b26a00; --closed: #8a8a84; --unk: #6b4fa0;
+    --accent: #1f4fd6; --open: #0a7a3d; --soon: #b26a00; --closed: #8a8a84; --unk: #6b4fa0; --nm: #0a6b74;
   }
+  html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--text);
     font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
-    font-size: 15px; line-height: 1.6; }
+    font-size: 15px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
   .wrap { max-width: 1120px; margin: 0 auto; padding: 32px 20px 80px; }
-  header h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  header h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: -0.02em; line-height: 1.3; }
   header p { margin: 0; color: var(--sub); font-size: 14px; }
   a { color: var(--accent); }
+
+  .nmbar { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--nm); padding: 12px 16px; }
+  .nmbar label { display: flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+  .nmbar input { width: 20px; height: 20px; accent-color: var(--nm); margin: 0; }
+  .nmbar span { color: var(--sub); font-size: 13px; }
 
   details.sec { background: var(--card); border: 1px solid var(--line); margin-top: 20px; }
   details.sec > summary { cursor: pointer; padding: 16px 20px; font-size: 18px; font-weight: 700;
@@ -35,24 +42,27 @@
 
   h3 { font-size: 15px; margin: 22px 0 8px; }
   ul.tight { margin: 0; padding-left: 18px; }
-  ul.tight li { margin: 3px 0; }
+  ul.tight li { margin: 4px 0; }
 
   table { width: 100%; border-collapse: collapse; font-size: 14px; }
   th, td { border: 1px solid var(--line); padding: 7px 9px; text-align: left; vertical-align: top; }
   th { background: #efefeb; font-weight: 600; }
-  .cal td.m { width: 64px; font-weight: 700; white-space: nowrap; }
-  .cal .chip { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 7px; border: 1px solid var(--line);
+  .cal td.m { width: 72px; font-weight: 700; white-space: nowrap; }
+  .chip { display: inline-block; margin: 2px 4px 2px 0; padding: 1px 7px; border: 1px solid var(--line);
     background: #fafaf8; font-size: 13px; cursor: pointer; }
-  .cal .chip:hover { border-color: var(--accent); }
+  .chip:hover { border-color: var(--accent); }
   .cal tr.now td { background: #eef3ff; }
 
-  .filters { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .frow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0; }
-  .frow label.t { font-size: 13px; color: var(--sub); width: 56px; }
-  .fbtn { border: 1px solid var(--line); background: var(--card); padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .filters { position: sticky; top: 0; z-index: 5; background: var(--card); padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .frow { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 4px 0; }
+  .frow label.t { font-size: 13px; color: var(--sub); width: 56px; flex-shrink: 0; }
+  .frow .btns { display: flex; flex-wrap: wrap; gap: 6px; flex: 1; }
+  .fbtn { border: 1px solid var(--line); background: var(--card); padding: 4px 10px; font-size: 13px; cursor: pointer; font-family: inherit; color: var(--text); }
   .fbtn.on { background: var(--text); color: #fff; border-color: var(--text); }
-  input.q, select.s { border: 1px solid var(--line); padding: 6px 10px; font-size: 14px; font-family: inherit; background: var(--card); }
+  input.q, select.s { border: 1px solid var(--line); padding: 6px 10px; font-size: 14px; font-family: inherit; background: var(--card); color: var(--text); }
   input.q { flex: 1; min-width: 200px; }
+  .ftoggle { display: none; }
+  .fbottom { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 6px; }
   .result-cnt { font-size: 13px; color: var(--sub); margin-left: auto; }
 
   details.course { background: var(--card); border: 1px solid var(--line); border-top: 0; }
@@ -69,21 +79,58 @@
   .st.open { background: var(--open); } .st.soon { background: var(--soon); }
   .st.closed { background: var(--closed); } .st.unk { background: var(--unk); }
   .ai { border-color: var(--accent); color: var(--accent); }
+  .nm { border-color: var(--nm); color: var(--nm); font-weight: 700; }
+  .nmno { border-color: #b3261e; color: #b3261e; }
   .cbody { padding: 12px 16px 16px; }
   .cbody dl { display: grid; grid-template-columns: 110px 1fr; gap: 6px 12px; margin: 0; font-size: 14px; }
   .cbody dt { color: var(--sub); }
-  .cbody dd { margin: 0; }
+  .cbody dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
   .est { color: var(--soon); font-size: 12px; margin-left: 4px; }
   .empty { padding: 30px; text-align: center; color: var(--sub); border: 1px solid var(--line); background: var(--card); }
   footer { margin-top: 32px; font-size: 12px; color: var(--sub); }
 
   @media (max-width: 720px) {
+    body { font-size: 15px; }
+    .wrap { padding: 18px 12px 60px; }
+    header h1 { font-size: 21px; }
+    header p { font-size: 13px; }
+    .nmbar { padding: 12px; }
+    details.sec { margin-top: 14px; }
+    details.sec > summary { padding: 14px; font-size: 17px; }
+    .sec-body { padding: 0 12px 14px; }
+
     .kpis { grid-template-columns: repeat(2, 1fr); }
+    .kpi { padding: 10px 12px; }
     .kpi:nth-child(2) { border-right: 0; }
     .kpi:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-    .cbody dl { grid-template-columns: 1fr; }
-    .cbody dt { margin-top: 6px; }
-    .frow label.t { width: 100%; }
+    .kpi b { font-size: 21px; }
+
+    table.resp thead { display: none; }
+    table.resp, table.resp tbody, table.resp tr, table.resp td { display: block; width: 100%; }
+    table.resp tr { border: 1px solid var(--line); margin-bottom: 8px; }
+    table.resp td { display: flex; gap: 10px; border: 0; border-bottom: 1px solid #eeeeea; padding: 7px 10px; }
+    table.resp td:last-child { border-bottom: 0; }
+    table.resp td::before { content: attr(data-label); width: 40px; flex-shrink: 0; color: var(--sub); font-size: 13px; }
+    .cal td { padding: 7px 8px; }
+    .cal td.m { width: 64px; font-size: 13px; }
+    .chip { font-size: 13px; padding: 3px 8px; }
+
+    .filters { position: static; padding: 10px 0; }
+    .frow label.t { width: 100%; margin-top: 4px; }
+    input.q { min-width: 0; width: 100%; font-size: 16px; padding: 9px 10px; }
+    select.s { width: 100%; font-size: 15px; padding: 8px 10px; }
+    .fbtn { padding: 7px 11px; font-size: 14px; }
+    .ftoggle { display: block; width: 100%; margin-top: 8px; padding: 10px; font-size: 15px; font-weight: 700; }
+    .fmore { display: none; }
+    .fmore.open { display: block; }
+    .result-cnt { margin-left: 0; width: 100%; }
+
+    details.course > summary { grid-template-columns: 1fr; padding: 12px; }
+    .st { justify-self: start; }
+    .cname { font-size: 15px; display: block; }
+    .cbody { padding: 10px 12px 14px; }
+    .cbody dl { grid-template-columns: 1fr; gap: 2px; }
+    .cbody dt { margin-top: 8px; font-size: 13px; }
   }
 </style>
 </head>
@@ -93,6 +140,11 @@
     <h1>대기업·중견기업 국비 개발자 교육 모음</h1>
     <p id="asof"></p>
   </header>
+
+  <div class="nmbar">
+    <label><input type="checkbox" id="nm" checked> 비전공자도 지원 가능한 과정만 보기</label>
+    <span id="nmInfo"></span>
+  </div>
 
   <details class="sec" open>
     <summary>요약</summary>
@@ -111,7 +163,7 @@
     <summary>전체 과정 <span class="cnt" id="totalCnt"></span></summary>
     <div class="sec-body">
       <div class="filters">
-        <div class="frow"><label class="t">검색</label>
+        <div class="frow">
           <input class="q" id="q" placeholder="과정명, 회사, 분야로 검색">
           <select class="s" id="sort">
             <option value="status">정렬: 모집 상태순</option>
@@ -119,12 +171,16 @@
             <option value="month">정렬: 다음 모집 빠른순</option>
           </select>
         </div>
-        <div class="frow"><label class="t">분류</label><span id="fGroup"></span></div>
-        <div class="frow"><label class="t">사업</label><span id="fProg"></span></div>
-        <div class="frow"><label class="t">상태</label><span id="fStatus"></span></div>
-        <div class="frow"><label class="t">분야</label><span id="fField"></span></div>
-        <div class="frow"><label class="t">모집월</label><span id="fMonth"></span></div>
-        <div class="frow"><label class="t">기타</label><span id="fEtc"></span>
+        <button class="fbtn ftoggle" id="ftoggle">필터 펼치기</button>
+        <div class="fmore" id="fmore">
+          <div class="frow"><label class="t">분류</label><div class="btns" id="fGroup"></div></div>
+          <div class="frow"><label class="t">사업</label><div class="btns" id="fProg"></div></div>
+          <div class="frow"><label class="t">상태</label><div class="btns" id="fStatus"></div></div>
+          <div class="frow"><label class="t">분야</label><div class="btns" id="fField"></div></div>
+          <div class="frow"><label class="t">모집월</label><div class="btns" id="fMonth"></div></div>
+          <div class="frow"><label class="t">기타</label><div class="btns" id="fEtc"></div></div>
+        </div>
+        <div class="fbottom">
           <button class="fbtn" id="reset">필터 초기화</button>
           <span class="result-cnt" id="resultCnt"></span>
         </div>
@@ -140,60 +196,72 @@
 <script>
 (() => {
   const D = window.EDU_DATA;
-  const C = D.courses;
+  const ALL = D.courses;
   const STATUS = { open: "모집 중", soon: "곧 모집", closed: "마감(다음 기수 대기)", unk: "운영 미확인" };
   const STATUS_ORDER = { open: 0, soon: 1, closed: 2, unk: 3 };
   const NOW_M = D.nowMonth;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const NM_LABEL = (c) => c.nonMajor === true ? (c.nonMajorKind === "nocond" ? "전공 조건 없음" : "비전공 가능") : c.nonMajor === false ? "코딩 경험 필요" : "비전공 미확인";
 
-  $("asof").textContent = `기준일 ${D.asOf} · 과정 ${C.length}개 · 모집 시기는 지난 기수 공고를 보고 잡은 패턴이라, 지원 전 공식 사이트에서 다시 확인하세요`;
-  $("totalCnt").textContent = `${C.length}개`;
+  $("asof").textContent = `기준일 ${D.asOf} · 과정 ${ALL.length}개 · 모집 시기는 지난 기수 공고를 보고 잡은 패턴이라, 지원 전 공식 사이트에서 다시 확인하세요`;
+  const nmYes = ALL.filter((c) => c.nonMajor === true).length;
+  const nmNo = ALL.filter((c) => c.nonMajor === false).length;
+  const nmExp = ALL.filter((c) => c.nonMajorKind === "explicit").length;
+  $("nmInfo").textContent = `${nmYes}개: 공고에 "전공 무관·비전공 가능"이 적힌 ${nmExp}개 + 지원 자격에 전공 조건이 없는 ${nmYes - nmExp}개 · 코딩 경험 필요 ${nmNo}개 · 미확인 ${ALL.length - nmYes - nmNo}개(스위치를 끄면 보여요)`;
 
-  // KPI
-  const cnt = (f) => C.filter(f).length;
-  const nextQ = [1, 2, 3].map((k) => ((NOW_M + k - 1) % 12) + 1);
-  $("kpis").innerHTML = [
-    [C.length, "조사한 과정"],
-    [cnt((c) => c.status === "open"), "지금 모집 중"],
-    [cnt((c) => (c.months || []).some((m) => nextQ.includes(m))), `${nextQ[0]}~${nextQ[2]}월 모집 예상`],
-    [cnt((c) => c.ai), "AI 코딩 도구 사용 확인"],
-  ].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
+  const state = { nm: true, group: new Set(), prog: new Set(), status: new Set(), field: new Set(), month: new Set(), ai: false, card: false, q: "", sort: "status" };
+  const base = () => state.nm ? ALL.filter((c) => c.nonMajor === true) : ALL;
 
-  // 지금 모집 중
-  const openList = C.filter((c) => c.status === "open").sort((a, b) => (a.deadline || "9").localeCompare(b.deadline || "9"));
-  $("openNow").innerHTML = openList.length
-    ? `<table><tr><th>과정</th><th>운영</th><th>마감</th><th>분야</th></tr>${openList.map((c) =>
-        `<tr><td><a href="#${c.id}" data-jump="${c.id}">${esc(c.name)}</a></td><td>${esc(c.org)}</td><td>${esc(c.deadline || "미확인")}</td><td>${esc((c.fields || []).join(", "))}</td></tr>`).join("")}</table>`
-    : `<p class="corg">지금 접수 중인 과정은 확인되지 않았어요</p>`;
+  function renderSummary() {
+    const C = base();
+    $("totalCnt").textContent = `${C.length}개`;
+    const cnt = (f) => C.filter(f).length;
+    const nextQ = [1, 2, 3].map((k) => ((NOW_M + k - 1) % 12) + 1);
+    $("kpis").innerHTML = [
+      [C.length, state.nm ? "비전공 가능 과정" : "조사한 과정"],
+      [cnt((c) => c.status === "open"), "지금 모집 중"],
+      [cnt((c) => (c.months || []).some((m) => nextQ.includes(m))), `${nextQ[0]}~${nextQ[2]}월 모집 예상`],
+      [cnt((c) => c.ai), "AI 코딩 도구 사용 확인"],
+    ].map(([n, l]) => `<div class="kpi"><b>${n}</b><span>${l}</span></div>`).join("");
 
-  // 달력
-  let cal = "";
-  for (let i = 0; i < 12; i++) {
-    const m = ((NOW_M - 1 + i) % 12) + 1;
-    const yr = m >= NOW_M ? D.year : D.year + 1;
-    const items = C.filter((c) => (c.months || []).includes(m));
-    cal += `<tr class="${i === 0 ? "now" : ""}"><td class="m">${yr % 100}년 ${m}월</td><td>${
-      items.length ? items.map((c) => `<span class="chip" data-jump="${c.id}">${esc(c.short || c.name)}</span>`).join("") : '<span class="corg">-</span>'
-    }</td></tr>`;
+    const openList = C.filter((c) => c.status === "open").sort((a, b) => (a.deadline || "9").localeCompare(b.deadline || "9"));
+    $("openNow").innerHTML = openList.length
+      ? `<table class="resp"><thead><tr><th>과정</th><th>운영</th><th>마감</th><th>분야</th></tr></thead><tbody>${openList.map((c) =>
+          `<tr><td data-label="과정"><a href="#${c.id}" data-jump="${c.id}">${esc(c.name)}</a></td><td data-label="운영">${esc(c.org)}</td><td data-label="마감">${esc(c.deadline || "미확인")}</td><td data-label="분야">${esc((c.fields || []).join(", "))}</td></tr>`).join("")}</tbody></table>`
+      : `<p class="corg">지금 접수 중인 과정은 확인되지 않았어요</p>`;
+
+    let cal = "";
+    for (let i = 0; i < 12; i++) {
+      const m = ((NOW_M - 1 + i) % 12) + 1;
+      const yr = m >= NOW_M ? D.year : D.year + 1;
+      const items = C.filter((c) => (c.months || []).includes(m));
+      cal += `<tr class="${i === 0 ? "now" : ""}"><td class="m">${yr % 100}년 ${m}월</td><td>${
+        items.length ? items.map((c) => `<span class="chip" data-jump="${c.id}">${esc(c.short || c.name)}</span>`).join("") : '<span class="corg">-</span>'
+      }</td></tr>`;
+    }
+    $("cal").innerHTML = cal;
   }
-  $("cal").innerHTML = cal;
   $("highlights").innerHTML = (D.highlights || []).map((h) => `<li>${h}</li>`).join("");
 
-  // 필터
-  const state = { group: new Set(), prog: new Set(), status: new Set(), field: new Set(), month: new Set(), ai: false, card: false, q: "", sort: "status" };
   const uniq = (arr) => [...new Set(arr)];
-  const groups = uniq(C.map((c) => c.group));
-  const fields = uniq(C.flatMap((c) => c.fields || [])).sort();
   const mkBtns = (el, vals, key, label = (v) => v) => {
-    $(el).innerHTML = vals.map((v) => `<button class="fbtn" data-k="${key}" data-v="${esc(v)}">${esc(label(v))}</button> `).join("");
+    $(el).innerHTML = vals.map((v) => `<button class="fbtn" data-k="${key}" data-v="${esc(v)}">${esc(label(v))}</button>`).join("");
   };
-  mkBtns("fGroup", groups, "group");
-  mkBtns("fProg", uniq(C.map((c) => c.program)), "prog");
+  mkBtns("fGroup", uniq(ALL.map((c) => c.group)), "group");
+  mkBtns("fProg", uniq(ALL.map((c) => c.program)), "prog");
   mkBtns("fStatus", Object.keys(STATUS), "status", (v) => STATUS[v]);
-  mkBtns("fField", fields, "field");
+  mkBtns("fField", uniq(ALL.flatMap((c) => c.fields || [])).sort(), "field");
   mkBtns("fMonth", [1,2,3,4,5,6,7,8,9,10,11,12].map(String), "month", (v) => v + "월");
-  $("fEtc").innerHTML = `<button class="fbtn" data-k="ai">AI 코딩 도구 사용</button> <button class="fbtn" data-k="card">내일배움카드 필요 없음</button> `;
+  $("fEtc").innerHTML = `<button class="fbtn" data-k="ai">AI 코딩 도구 사용</button><button class="fbtn" data-k="card">내일배움카드 필요 없음</button>`;
+
+  const activeCount = () => ["group", "prog", "status", "field", "month"].reduce((n, k) => n + state[k].size, 0) + (state.ai ? 1 : 0) + (state.card ? 1 : 0);
+  const updateToggle = () => {
+    const open = $("fmore").classList.contains("open");
+    const n = activeCount();
+    $("ftoggle").textContent = (open ? "필터 접기" : "필터 펼치기") + (n ? ` (${n}개 선택)` : "");
+  };
+  $("ftoggle").addEventListener("click", () => { $("fmore").classList.toggle("open"); updateToggle(); });
 
   document.querySelectorAll(".fbtn[data-k]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.k;
@@ -203,6 +271,7 @@
   }));
   $("q").addEventListener("input", (e) => { state.q = e.target.value.trim().toLowerCase(); render(); });
   $("sort").addEventListener("change", (e) => { state.sort = e.target.value; render(); });
+  $("nm").addEventListener("change", (e) => { state.nm = e.target.checked; renderSummary(); render(); });
   $("reset").addEventListener("click", () => {
     ["group", "prog", "status", "field", "month"].forEach((k) => state[k].clear());
     state.ai = state.card = false; state.q = ""; $("q").value = "";
@@ -217,12 +286,14 @@
   };
 
   const card = (c) => {
+    const nmText = NM_LABEL(c) + (c.nonMajorNote ? ` (${c.nonMajorNote})` : "");
     const rows = [
-      ["운영", c.org + (c.size ? ` (${c.size})` : "")],
+      ["운영", c.org],
       ["사업", c.program],
       ["분야", (c.fields || []).join(", ")],
       ["기간·장소", c.period],
       ["지원 자격", c.eligibility],
+      ["비전공자", nmText],
       ["비용", c.cost],
       ["지난 모집", c.history],
       ["모집 예상월", (c.months || []).length ? c.months.map((m) => m + "월").join(", ") : "미확인"],
@@ -231,19 +302,19 @@
       ["AI 도구", c.aiNote || (c.ai ? "사용" : "확인 안 됨")],
       ["메모", c.note],
       ["공식", c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.url)}</a>` : "미확인"],
-      ["근거", (c.sources || []).map((s, i) => `<a href="${esc(s)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")],
+      ["근거", [...(c.sources || []), ...(c.nonMajorUrl ? [c.nonMajorUrl] : [])].map((s, i) => `<a href="${esc(s)}" target="_blank" rel="noopener">[${i + 1}]</a>`).join(" ")],
     ].filter(([, v]) => v);
+    const html = new Set(["공식", "근거", "다음 모집"]);
+    const nmCls = c.nonMajor === true ? "nm" : c.nonMajor === false ? "nmno" : "";
     return `<details class="course" id="${c.id}"><summary>
       <div><span class="cname">${esc(c.name)}</span> <span class="corg">${esc(c.org)}</span></div>
       <span class="st ${c.status}">${STATUS[c.status]}${c.status === "open" && c.deadline ? " ~" + esc(c.deadline) : ""}</span>
-      <div class="meta"><span class="tag">${esc(c.group)}</span><span class="tag">${esc(c.program)}</span>${(c.fields || []).map((f) => `<span class="tag">${esc(f)}</span>`).join("")}
-        ${(c.months || []).length ? `<span class="tag">${c.months.join("·")}월 모집</span>` : ""}
-        ${c.ai ? '<span class="tag ai">AI 도구</span>' : ""}</div>
-    </summary><div class="cbody"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${k === "공식" || k === "근거" || k === "다음 모집" ? v : esc(v)}</dd>`).join("")}</dl></div></details>`;
+      <div class="meta">${nmCls ? `<span class="tag ${nmCls}">${NM_LABEL(c)}</span>` : ""}<span class="tag">${esc(c.group)}</span><span class="tag">${esc(c.program)}</span>${(c.fields || []).map((f) => `<span class="tag">${esc(f)}</span>`).join("")}${(c.months || []).length ? `<span class="tag">${c.months.join("·")}월 모집</span>` : ""}${c.ai ? '<span class="tag ai">AI 도구</span>' : ""}</div>
+    </summary><div class="cbody"><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${html.has(k) ? v : esc(v)}</dd>`).join("")}</dl></div></details>`;
   };
 
   function render() {
-    let list = C.filter((c) => {
+    const list = base().filter((c) => {
       if (state.group.size && !state.group.has(c.group)) return false;
       if (state.prog.size && !state.prog.has(c.program)) return false;
       if (state.status.size && !state.status.has(c.status)) return false;
@@ -256,13 +327,14 @@
         if (!hay.includes(state.q)) return false;
       }
       return true;
-    });
-    list.sort((a, b) => state.sort === "name" ? a.name.localeCompare(b.name, "ko")
+    }).sort((a, b) => state.sort === "name" ? a.name.localeCompare(b.name, "ko")
       : state.sort === "month" ? monthDist(a) - monthDist(b)
       : (STATUS_ORDER[a.status] - STATUS_ORDER[b.status]) || monthDist(a) - monthDist(b));
     $("resultCnt").textContent = `${list.length}개 표시`;
     $("list").innerHTML = list.length ? list.map(card).join("") : '<div class="empty">조건에 맞는 과정이 없어요</div>';
+    updateToggle();
   }
+  renderSummary();
   render();
 
   document.addEventListener("click", (e) => {
@@ -271,6 +343,7 @@
     e.preventDefault();
     let el = document.getElementById(id);
     if (!el) { $("reset").click(); el = document.getElementById(id); }
+    if (!el) return;
     el.closest("details.sec").open = true;
     el.open = true;
     el.scrollIntoView({ behavior: "smooth", block: "start" });
